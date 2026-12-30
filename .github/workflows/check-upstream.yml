@@ -22,12 +22,13 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           python3 - <<'PY'
-          import json, re, subprocess, urllib.request
+          import json, os, re, subprocess, urllib.request
           cfg = json.load(open("upstream.json", encoding="utf-8"))
           baseline = cfg["lastReviewedRelease"]
           req = urllib.request.Request(
               "https://api.github.com/repos/DuarteSantos8/openGym/releases/latest",
               headers={"Accept": "application/vnd.github+json",
+                       "Authorization": "Bearer" + " " + os.environ["GH_TOKEN"],
                        "User-Agent": "opengym-garmin-upstream-watch"})
           with urllib.request.urlopen(req, timeout=25) as response:
               release = json.load(response)
